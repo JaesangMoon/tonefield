@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="360" viewBox="0 0 560 360" role="img" aria-labelledby="title desc">
+  <title id="title">내 색의 옷을 찾는 두 가지 과정</title>
+  <desc id="desc">위쪽은 상품 정보를 몰라 가게마다 돌아다니는 모습, 아래쪽은 톤필드에서 색상과 상품을 고르고 한 매장으로 향하는 모습이다.</desc>
+  <defs>
+    <g id="shop" stroke="#778375" stroke-width="2" stroke-linejoin="round">
+      <path d="M8 29h76v57H8z" fill="#fffdf8"/>
+      <path d="M2 29l10-22h68l10 22z" fill="#e1dccc"/>
+      <path d="M2 29v6c0 10 15 10 15 0 0 10 15 10 15 0 0 10 15 10 15 0 0 10 15 10 15 0 0 10 15 10 15 0 0 10 13 10 13 0v-6" fill="#e1dccc"/>
+      <path d="M20 51h23v21H20z" fill="#e9eee6"/><path d="M58 51h16v35H58z" fill="#e9eee6"/>
+    </g>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0l6 3-6 3" fill="none" stroke="#477051" stroke-width="1.7"/></marker>
+  </defs>
+  <rect x="0" y="0" width="560" height="166" rx="22" fill="#f5f2eb"/>
+  <g font-family="system-ui, sans-serif" fill="#34483a">
+    <text x="24" y="31" font-size="17" font-weight="700">어디에 있는지 몰라, 한 곳씩</text>
+    <use href="#shop" x="34" y="55"/><use href="#shop" x="230" y="55"/><use href="#shop" x="426" y="55"/>
+    <path d="M133 109c24-45 61 43 87-3M329 109c24-45 61 43 87-3" fill="none" stroke="#b9a990" stroke-width="3" stroke-dasharray="6 6"/>
+    <g font-size="25" font-weight="600" fill="#a68c6e"><text x="72" y="90">?</text><text x="268" y="90">?</text><text x="464" y="90">?</text></g>
+    <rect x="0" y="184" width="560" height="176" rx="22" fill="#fffdf8"/>
+    <text x="24" y="217" font-size="17" font-weight="700">내 색의 옷을 고르고, 그 매장으로</text>
+    <rect x="34" y="233" width="158" height="106" rx="12" fill="#f0f4ec" stroke="#9faf92" stroke-width="2"/>
+    <text x="48" y="255" font-size="13" font-weight="700">Tonefield</text>
+    <circle cx="57" cy="277" r="10" fill="#b4c5ad"/><circle cx="85" cy="277" r="10" fill="#e5b8a6"/><circle cx="113" cy="277" r="10" fill="#b4bfd6"/><circle cx="141" cy="277" r="10" fill="#e8d28f"/>
+    <rect x="48" y="297" width="129" height="27" rx="7" fill="#dce8d5"/>
+    <text x="63" y="315" font-size="12">색상 · 상품 · 매장</text>
+    <path d="M215 286h153" stroke="#477051" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+    <text x="245" y="270" font-size="13">방문 전 확인</text>
+    <use href="#shop" x="405" y="247"/>
+    <circle cx="486" cy="253" r="17" fill="#477051"/><path d="M478 253l5 5 10-11" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>
