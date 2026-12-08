@@ -1,0 +1,3 @@
+/api/* https://backend.example.com/api/:splat 200!
+/media/* https://backend.example.com/media/:splat 200!
+/* /index.html 200
