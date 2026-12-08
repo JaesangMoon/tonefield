@@ -2,9 +2,53 @@
 
 손님이 자신의 색과 취향에 맞는 실제 상품을 찾고 오프라인 매장 방문으로 이어지게 하는 서비스입니다. 점주는 상품·사진·재고를 등록하고, 관리자는 매장 정보를 검토해 공개 여부를 관리합니다.
 
+## 평가자 안내 · 독립 실행과 재배포
+
+이 README는 **조교가 자신의 컴퓨터 또는 자신의 Netlify·Render 계정에서 실행하는 경우**를 기준으로 작성했습니다. 아래 세 경로 중 하나를 선택하세요.
+
+| 평가 경로 | 준비 사항 | 완료 기준 |
+| --- | --- | --- |
+| 로컬 실행 | Python 3.12, 소스코드, 사용 권한이 있는 실제 의류 사진 1장 | localhost에서 세 역할 시나리오 실행 |
+| 평가자 계정에 독립 배포 | GitHub 접근, Netlify·Render 계정, 영구 디스크 | 평가자가 생성한 HTTPS 주소에서 실행 |
+| 제출자가 배포한 사이트 확인 | 제출 폼의 서비스 URL과 별도 평가 계정 | 기존 매장·상품을 이용해 실행 |
+
+**독립 실행에는 제출자의 API 키나 호스팅 계정 비밀번호가 필요하지 않습니다.** 관리자는 평가자가 직접 생성합니다. 아래 예시의 서비스 주소는 평가자가 생성한 실제 주소로 바꿉니다.
+
+### 저장소 내려받기
+
+```bash
+git clone https://github.com/JaesangMoon/tonefield.git
+cd tonefield
+```
+
+포크한 저장소를 사용한다면 URL을 자신의 저장소 주소로 바꿉니다. Git 없이 실행할 때는 GitHub의 **Code → Download ZIP**으로 내려받아 압축을 풉니다. 이후 모든 명령은 `app.py`와 `README.md`가 있는 폴더에서 실행합니다.
+
+### 초기 데이터와 평가 계정
+
+- 첫 실행 시 DB 테이블을 자동 생성합니다. 초기 계정·매장·상품은 모두 0개이며 **빈 상품 목록이 정상적인 첫 화면**입니다.
+- 관리자 계정은 서버 명령으로 만들고, 점주·손님은 웹 회원가입에서 생성합니다. 세 역할은 서로 다른 이메일을 사용합니다.
+- 상품 업로드 검증에는 직접 촬영했거나 사용 권한이 있는 실제 의류 사진 1장을 준비합니다. 최대 8MB, 2,400만 화소이며 JPEG·PNG·WebP 파일을 권장합니다.
+- 평가용 계정과 입력 자료는 평가자의 로컬 또는 별도 평가 서버에 저장합니다. 실제 연구 지표와 구분할 수 있도록 평가 일자를 기록합니다.
+- 제출자의 회원 정보·운영 DB·상품 사진은 저장소에 포함하지 않습니다. 기존 상품이 있는 상태를 확인하려면 제출 폼에 별도 전달된 사이트와 평가 계정을 사용하세요.
+- 현재 이메일 소유 확인은 구현되지 않았습니다. 로컬 평가에는 서로 다른 이메일 형식의 주소로 가입할 수 있습니다.
+
+### API Key와 Credential
+
+| 항목 | 발급·입력 필요 여부 |
+| --- | --- |
+| OpenAI / 지도 / Google Sheets API Key | 필요 없음 |
+| JWT Secret / Auth Key | 현재 서버 세션 방식에는 필요 없음 |
+| 로그인 세션 토큰 | 서버 자동 생성 |
+| 사용자·매장·상품 고유 ID | DB 자동 생성 |
+| DB 계정·접속 비밀번호 | SQLite 파일을 사용하므로 필요 없음 |
+| 관리자 이메일·비밀번호 | 평가자가 직접 정해 생성 |
+| GitHub·Netlify·Render 연결 권한 | 평가자가 자신의 계정에서 저장소 접근 승인 |
+
+기존 서비스 평가 계정 비밀번호는 과제 제출 폼의 **비공개 Credential 칸**으로 전달합니다. 공개 README에는 작성하지 않습니다.
+
 ## 구현 상태
 
-- FastAPI 서버와 프런트엔드가 로컬에서 실행됩니다. 공개 서버 배포와 실제 매장 입점은 별도로 진행해야 합니다.
+- FastAPI 서버와 프런트엔드의 로컬 실행 및 통합 테스트를 확인했습니다. 외부 배포 완료 여부는 제출 폼의 실제 서비스 URL에서 확인할 수 있습니다.
 - 초기 카탈로그는 비어 있습니다. 기본 관리자, 상품, 가짜 사진과 예시 계정은 생성하지 않습니다.
 - 역할별 API 권한, 매장 승인, 실제 이미지 업로드, 상품 관리, 찜, 지도·전화 연결과 집계 CSV 내보내기를 구현했습니다.
 - 회원가입 이메일 소유 확인, 비밀번호 재설정, 탈퇴, 운영 정책 반영은 공개 출시 전 남은 작업입니다.
@@ -21,7 +65,6 @@
 | 실제 백엔드 주소 | Netlify 프로젝트의 환경변수 `BACKEND_URL` | `https://YOUR-FASTAPI-HOST.example.com` |
 | 관리자 이메일 | `python app.py create-admin 본인입력이메일` | 실제 사용할 이메일 입력 |
 | 관리자 비밀번호 | 위 명령 실행 뒤 비밀번호 입력 프롬프트 | 10자 이상. 화면에 표시하지 않음 |
-| 학과·학번·이름·제출 URL | 별도 제공한 `제출답안.txt`의 `[직접 입력]` | 수정 후 제출 폼에 복사 |
 
 이 구현은 OpenAI, Google Maps, Google Sheets API 키를 요구하지 않습니다. 지도 연결은 네이버 지도 검색 링크입니다. 통계는 관리자 CSV를 Google Sheets에 가져오는 방식입니다.
 
@@ -54,6 +97,14 @@ cp .env.example .env
 ```
 
 브라우저에서 **http://localhost:8000**을 엽니다. `127.0.0.1` 주소로 브라우저를 열 경우 Origin이 달라 쓰기 요청이 거부되므로 `.env`의 `APP_ORIGIN`과 브라우저 주소를 일치시킵니다. 개발 API 문서는 **http://localhost:8000/docs**입니다.
+
+### 실행 성공 확인
+
+- `/health`의 응답은 `{"status":"ok"}`, 최초 `/api/products` 응답은 `[]`입니다.
+- 기본 DB 위치는 `data/tonefield.sqlite3`, 사진은 `data/images/`입니다.
+- `Ctrl+C`로 서버를 종료한 뒤 같은 `DATA_DIR`로 재실행하면 데이터가 유지됩니다.
+- `.env` 복사는 최초 설정 시 한 번만 합니다. 이미 작성한 `.env`를 덮어쓰지 않도록 확인하세요.
+- 서버 환경변수가 설정된 터미널에서는 그 값이 `.env`보다 우선합니다. 로컬에서는 `APP_ENV=development`, `APP_ORIGIN=http://localhost:8000`인지 확인합니다.
 
 ## 3. 평가자가 실행할 핵심 시나리오
 
@@ -88,7 +139,46 @@ FastAPI에서 검증하는 항목
 
 ## 5. Netlify 프런트 + 별도 FastAPI 배포
 
-### 백엔드
+### 평가자 자신의 계정으로 배포하는 순서
+
+1. 평가자의 GitHub 계정에 저장소를 Fork하거나 복사합니다.
+2. Render에서 Python Web Service와 영구 디스크를 생성합니다.
+3. Render 백엔드 주소를 확보한 뒤 Netlify에 같은 저장소를 연결합니다.
+4. Netlify의 `BACKEND_URL`에 Render 주소를 입력해 프런트를 배포합니다.
+5. 생성된 Netlify 주소를 Render의 `APP_ORIGIN`에 입력하고 백엔드를 재배포합니다.
+6. Render의 실행 중인 서비스 Shell에서 관리자 계정을 생성합니다.
+7. Netlify 주소에서 점주·손님 계정을 만들고 3절의 평가 시나리오를 실행합니다.
+
+### Render 입력값
+
+| 설정 | 값 |
+| --- | --- |
+| Runtime / Language | Python 3. Docker가 자동 선택되면 Python 3로 변경 |
+| Branch | main 또는 평가 대상 브랜치 |
+| Root Directory | app.py가 저장소 루트에 있으면 비워 두기 |
+| Build Command | `pip install -r requirements.txt` |
+| Start Command | `uvicorn app:app --host 0.0.0.0 --port $PORT --no-proxy-headers` |
+| Persistent Disk Mount Path | `/var/data` |
+| Health Check Path | `/health` |
+| APP_ENV | `production` |
+| APP_ORIGIN | 평가자가 만든 `https://…netlify.app` |
+| DATA_DIR | `/var/data` |
+
+루트의 `.python-version` 파일이 Python 3.12 계열을 지정합니다. **현재 구조에서 Render의 영구 디스크와 Shell을 사용하려면 유료 Web Service가 필요합니다.** 평가자는 생성 화면에서 비용을 확인해야 합니다. [영구 디스크 안내](https://render.com/docs/disks), [Shell 안내](https://render.com/docs/ssh)
+
+아직 Netlify 주소가 없다면 `APP_ORIGIN=https://YOUR-SITE.netlify.app`을 임시로 설정해 백엔드부터 시작하고 `/health`를 확인할 수 있습니다. 회원가입·로그인 평가 전에 반드시 실제 Netlify 주소로 변경합니다.
+
+Render가 Live 상태가 되면 **해당 서비스의 Shell**에서 실행합니다.
+
+```bash
+python app.py create-admin evaluator-admin@example.com
+```
+
+이메일은 평가자가 정한 값으로 바꿉니다. 이어지는 프롬프트에서 10자 이상 비밀번호를 입력합니다. 입력 문자가 화면에 보이지 않는 것이 정상이며, 성공하면 `Administrator created.`가 표시됩니다. 동일 이메일을 재사용하면 중복 오류가 발생합니다.
+
+관리자 생성은 실행 중인 서비스의 영구 DB에 기록되어야 하므로 Build Command나 임시 One-off Job에서 실행하지 않습니다. Render Python 구성에서는 `DATA_DIR`와 디스크 Mount Path를 모두 `/var/data`로 맞춥니다.
+
+### 일반 Python / Docker 서버의 대안 설정
 
 Python 또는 Docker 서비스를 지원하고 영구 디스크를 제공하는 호스팅에 이 폴더를 배포합니다. Dockerfile은 Python 3.12, 포트 8000, 비루트 사용자로 구성되어 있습니다.
 
@@ -195,3 +285,27 @@ python scripts/build_frontend.py
 - 트래픽 증가 시 서버 검색·페이지네이션, PostgreSQL·객체 스토리지, 스키마 마이그레이션 도입.
 
 수업 데모용 평가 계정이 필요하면 전용 환경에서 직접 생성하고 제출 폼의 비공개 Credential 칸에 전달합니다. 공개 README에는 계정 비밀번호를 작성하지 않습니다.
+
+## 9. 실행 오류 해결
+
+| 현상 | 확인 및 조치 |
+| --- | --- |
+| ModuleNotFoundError | 가상환경 Python으로 requirements.txt 설치 후 같은 Python으로 서버 실행 |
+| Could not import module app | 작업 폴더에 app.py가 있는지, 명령이 app:app인지 확인 |
+| BACKEND_URL 빌드 오류 | Netlify 빌드 환경에 실제 HTTPS 백엔드 주소만 입력하고 재배포 |
+| 허용되지 않은 요청 출처 | 접속 중인 프런트 주소와 APP_ORIGIN을 일치시키고 백엔드 재시작 |
+| 운영 환경에서 로그인 유지 실패 | HTTPS 주소, 쿠키 허용 상태와 Netlify 프록시 설정 확인 |
+| 관리자 생성 시 UNIQUE 오류 | 이미 생성한 계정인지 확인하거나 다른 이메일로 생성 |
+| 상품이 보이지 않음 | 매장 approved, 상품 active, stock > 0을 모두 확인 |
+| 재배포 후 데이터 사라짐 | DATA_DIR와 영구 디스크 Mount Path가 같은지 확인 |
+| 사진 업로드 실패 | 파일 형식·8MB·2,400만 화소 제한 확인 |
+| 인증 요청 제한 429 | 15분 후 재시도. 프록시 환경에서는 peer 기준 제한이 공유될 수 있음 |
+| 집계가 0 | 로그인 손님 계정으로 상품이 있는 홈을 열람한 뒤 같은 기간에 지도·전화 클릭했는지 확인 |
+
+## 10. 제출 및 평가 범위
+
+- 실제 서비스 URL, 공개 집계 Sheets URL, GitHub URL은 제출 폼에서 제공합니다.
+- 기존 서비스의 평가용 비밀번호는 비공개로 전달합니다. 평가자의 독립 배포에는 제출자 계정이 필요하지 않습니다.
+- 자동 테스트는 임시 DB와 테스트 이미지 바이트를 사용하며 실제 카탈로그에 테스트 데이터를 추가하지 않습니다.
+- 평가용 클릭 기록과 실제 이용자 연구 기록은 기간·계정을 고려해 구분합니다.
+- 평가자 계정의 실제 Render·Netlify 배포 성공과 데이터 보존은 해당 환경에서 확인해야 합니다.
